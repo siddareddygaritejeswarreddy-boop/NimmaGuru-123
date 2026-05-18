@@ -1,20 +1,81 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Nimma Guru Education 📚
 
-# Run and deploy your AI Studio app
+Nimma Guru Education is an educational platform designed to connect students with teachers and provide an easy way to access learning resources, teacher availability, and subject-based guidance. The project focuses on creating a simple and user-friendly learning environment for students.
 
-This contains everything you need to run your app locally.
+## 🚀 Features
 
-View your app in AI Studio: https://ai.studio/apps/ba8e5d3c-d812-48d8-8190-3fc6b5bdc7cc
+- 🔐 User Authentication (Login & Signup)
+- 👨‍🏫 Teacher Database Management
+- 👨‍🎓 Student Database Management
+- 📖 Subject-wise Teacher Allocation
+- 📱 Teacher Contact Information
+- ⏰ Teacher Availability Timings
+- 🌐 Responsive and User-Friendly Interface
+- 🔎 Easy Navigation for Students and Teachers
 
-## Run Locally
+## 🛠️ Technologies Used
 
-**Prerequisites:**  Node.js
+- Frontend: HTML, CSS, JavaScript
+- Backend: Firebase / Node.js
+- Database: Firebase Realtime Database / Firestore
+- IDE: Android Studio / VS Code
 
+## 📂 Project Structure
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+nimma-guru-education/
+│── src/
+│── assets/
+│── components/
+│── pages/
+│── database/
+│── README.md
+```
+
+## ⚙️ Installation
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/siddareddygaritejeswarreddy-boop/nimma-guru-education-.git
+```
+
+2. Navigate to the project folder
+
+```bash
+cd nimma-guru-education-
+```
+
+3. Install dependencies
+
+```bash
+npm install
+```
+
+4. Start the project
+
+```bash
+npm start
+```
+
+## 🎯 Objective
+
+The main objective of this project is to simplify communication between students and teachers by providing a centralized educational platform where students can easily find teachers, subjects, and schedules.
+
+## 📸 Screenshots
+
+_Add your project screenshots here._
+
+## 🤝 Contribution
+
+Contributions are welcome! Feel free to fork this repository and submit pull requests.
+
+## 📄 License
+
+This project is developed for educational purposes.
+
+## 👨‍💻 Developer
+
+Developed by **Siddareddygari TejeswarReddy**
+
+🔗 Repository: https://github.com/siddareddygaritejeswarreddy-boop/nimma-guru-education-
