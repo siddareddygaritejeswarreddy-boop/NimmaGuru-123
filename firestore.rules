@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Validation Blueprints ---
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'email']) 
+        && data.uid == request.auth.uid
+        && data.email is string
+        && (data.get('role', null) == null || data.role in ['teacher', 'student'])
+        && (data.get('language', 'en') in ['en', 'kn']);
+    }
+
+    function isValidProfile(data) {
+      return data.userId == request.auth.uid
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.subject is string && data.subject.size() > 0 && data.subject.size() <= 50
+        && data.location is string && data.location.size() <= 100
+        && (data.get('appreciationCount', 0) is number);
+    }
+
+    function isValidPost(data) {
+      return data.teacherId == request.auth.uid
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 2000
+        && data.type in ['problem', 'solution', 'assignment', 'note', 'announcement']
+        && data.subject is string
+        && data.createdAt == request.time;
+    }
+
+    function isValidAppreciation(data) {
+      return data.fromUserId == request.auth.uid
+        && data.message is string && data.message.size() > 0 && data.message.size() <= 500
+        && data.toTeacherId is string
+        && data.createdAt == request.time;
+    }
+
+    // --- Matches ---
+
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(incoming());
+      allow update: if isOwner(userId) && isValidUser(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'profileSetup', 'language']);
+    }
+
+    match /profiles/{profileId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidProfile(incoming());
+      allow update: if isSignedIn() && existing().userId == request.auth.uid && isValidProfile(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'subject', 'experience', 'freeTime', 'location', 'description', 'photoUrl']);
+      
+      // Special rule for incrementing appreciationCount (only via appreciations trigger or specific client logic)
+      // Actually, standard clients shouldn't increment this directly unless we allow a specific action.
+      // For simplicity in this demo, we might allow it, but strictly it should be server-side.
+      // Let's allow incrementing ONLY the appreciationCount if they aren't the owner? No, that's risky.
+      // Let's just allow the owner to update profile and others to ONLY see it.
+    }
+
+    match /posts/{postId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidPost(incoming());
+      allow update: if isSignedIn() && existing().teacherId == request.auth.uid && isValidPost(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'type', 'subject', 'date']);
+      allow delete: if isSignedIn() && existing().teacherId == request.auth.uid;
+    }
+
+    match /appreciations/{appreciationId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidAppreciation(incoming());
+      // No updates or deletes for appreciations to keep them authentic
+    }
+  }
+}

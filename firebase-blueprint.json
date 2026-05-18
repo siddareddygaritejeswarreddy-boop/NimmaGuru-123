@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Basic user account information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "profileSetup": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["en", "kn"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "TeacherProfile": {
+      "title": "Teacher Profile",
+      "description": "Professional profile information for teachers",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "subject": { "type": "string" },
+        "experience": { "type": "string" },
+        "freeTime": { "type": "string" },
+        "location": { "type": "string" },
+        "description": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "appreciationCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "subject"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Educational content posted by teachers",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["problem", "solution", "assignment", "note", "announcement"] },
+        "subject": { "type": "string" },
+        "date": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "title", "type", "subject"]
+    },
+    "Appreciation": {
+      "title": "Appreciation",
+      "description": "Thank-you notes from students to teachers",
+      "type": "object",
+      "properties": {
+        "fromUserId": { "type": "string" },
+        "fromUserName": { "type": "string" },
+        "toTeacherId": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUserId", "toTeacherId", "message"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User account documents"
+    },
+    "profiles/{profileId}": {
+      "schema": "TeacherProfile",
+      "description": "Teacher profile documents"
+    },
+    "posts/{postId}": {
+      "schema": "Post",
+      "description": "Educational posts"
+    },
+    "appreciations/{appreciationId}": {
+      "schema": "Appreciation",
+      "description": "Appreciation notes"
+    }
+  }
+}
